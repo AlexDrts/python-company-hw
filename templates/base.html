@@ -97,12 +97,14 @@
                 <li><a href="{% url 'sections:subsection' 'home' 'careers' %}">Careers</a></li>
                 <li><a href="{% url 'sections:subsection' 'about' 'history' %}">Our history</a></li>
                 <li><a href="{% url 'sections:subsection' 'contacts' 'support' %}">Support</a></li>
+                <li><a href="{% url 'dashboard:index' %}">Admin dashboard</a></li>
             </ul>
         </div>
         <div>
             <h4>Contact us</h4>
             <ul>
                 <li><a href="{% url 'feedback:form' %}">Feedback form</a></li>
+                <li><a href="{% url 'feedback:complaint' %}">Product complaint</a></li>
                 <li><a href="mailto:info@example.com">info@example.com</a></li>
                 <li><a href="tel:+10000000000">+1 000 000 0000</a></li>
                 <li><a href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn</a></li>

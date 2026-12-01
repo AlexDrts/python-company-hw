@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+{% block title %}Complaint received{% endblock %}
+{% block heading %}Complaint received{% endblock %}
+{% block subheading %}Thank you, {{ data.first_name }}! Here is the information you sent.{% endblock %}
+
+{% block content %}
+    <div class="card">
+        <h3>Complaint details</h3>
+        <dl class="details">
+            <dt>First name</dt><dd>{{ data.first_name }}</dd>
+            <dt>Last name</dt><dd>{{ data.last_name }}</dd>
+            <dt>Contact phone</dt><dd>{{ data.phone }}</dd>
+            <dt>Email</dt><dd>{{ data.email }}</dd>
+            <dt>Product name</dt><dd>{{ data.product }}</dd>
+            <dt>Purchase date</dt><dd>{{ data.purchase_date|date:"d.m.Y" }}</dd>
+            <dt>Problem description</dt><dd>{{ data.problem|linebreaksbr }}</dd>
+        </dl>
+        <div class="actions">
+            <a class="btn" href="{% url 'sections:home' %}">Go to home page</a>
+            <a class="btn btn-outline" href="{% url 'feedback:complaint' %}">Send another complaint</a>
+        </div>
+    </div>
+{% endblock %}
+
+{% block cta %}{% endblock %}

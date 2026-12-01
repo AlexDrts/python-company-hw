@@ -1,8 +1,9 @@
 from django.contrib import messages
+from django.shortcuts import render
 from django.urls import reverse_lazy
 from django.views.generic import FormView, TemplateView
 
-from .forms import FeedbackForm
+from .forms import ComplaintForm, FeedbackForm
 
 
 class FeedbackContextMixin:
@@ -24,3 +25,14 @@ class FeedbackView(FeedbackContextMixin, FormView):
 
 class ThanksView(FeedbackContextMixin, TemplateView):
     template_name = 'feedback/thanks.html'
+
+
+class ComplaintView(FeedbackContextMixin, FormView):
+    template_name = 'feedback/complaint.html'
+    form_class = ComplaintForm
+
+    def form_valid(self, form):
+        return render(self.request, 'feedback/complaint_result.html', {
+            'data': form.cleaned_data,
+            'active': 'contacts',
+        })

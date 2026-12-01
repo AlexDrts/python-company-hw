@@ -6,6 +6,7 @@ from sections.views import NotFoundView
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('feedback/', include('feedback.urls')),
+    path('dashboard/', include('dashboard.urls')),
     path('', include('sections.urls')),
     re_path(r'^.*/$', NotFoundView.as_view()),
 ]

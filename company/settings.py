@@ -40,6 +40,7 @@ INSTALLED_APPS = [
 
     'sections',
     'feedback',
+    'dashboard',
 ]
 
 MIDDLEWARE = [
