@@ -7,6 +7,7 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path('feedback/', include('feedback.urls')),
     path('dashboard/', include('dashboard.urls')),
+    path('accounts/', include('accounts.urls')),
     path('', include('sections.urls')),
     re_path(r'^.*/$', NotFoundView.as_view()),
 ]

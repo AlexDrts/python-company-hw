@@ -1,10 +1,19 @@
 from django.test import SimpleTestCase
 from django.urls import reverse
 
+from accounts.storage import USERS, create_user
+
 from .data import SECTIONS
 
 
 class SectionsTests(SimpleTestCase):
+    def setUp(self):
+        create_user('tester', 'tester@example.com', 'secret123')
+        self.client.post(reverse('accounts:login'), {'username': 'tester', 'password': 'secret123'})
+
+    def tearDown(self):
+        USERS.clear()
+
     def test_sections_open(self):
         for section in SECTIONS:
             response = self.client.get(reverse(f'sections:{section}'))

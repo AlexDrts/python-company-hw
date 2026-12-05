@@ -1,12 +1,14 @@
 from django.urls import path
 from django.views.generic import RedirectView
 
+from accounts.decorators import login_required
+
 from .views import ManagementView, SectionView, SubsectionView
 
 app_name = 'sections'
 
 urlpatterns = [
-    path('', SectionView.as_view(section='home'), name='home'),
+    path('', login_required(SectionView.as_view(section='home')), name='home'),
     path('news/', SectionView.as_view(section='news'), name='news'),
     path('management/', ManagementView.as_view(), name='management'),
     path('about/', SectionView.as_view(section='about'), name='about'),

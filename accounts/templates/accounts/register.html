@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+
+{% block title %}Sign up{% endblock %}
+{% block heading %}Sign up{% endblock %}
+{% block subheading %}Create an account with your login, email and password.{% endblock %}
+{% block hero_image %}{% endblock %}
+
+{% block content %}
+    <div class="auth-box">
+        <form class="card form" method="post" action="{% url 'accounts:register' %}" novalidate>
+            {% include 'accounts/_form_fields.html' %}
+            <button class="btn" type="submit">Create account</button>
+            <p class="auth-switch">Already registered? <a href="{% url 'accounts:login' %}{% if next %}?next={{ next|urlencode }}{% endif %}">Log in</a></p>
+        </form>
+    </div>
+{% endblock %}
+
+{% block cta %}{% endblock %}

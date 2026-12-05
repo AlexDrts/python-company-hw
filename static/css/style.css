@@ -292,3 +292,31 @@ footer a:hover { color: #fff; }
 .form-buttons { display: flex; flex-wrap: wrap; gap: 10px; }
 .form-buttons .btn { cursor: pointer; font: inherit; font-weight: 600; }
 .form input[type="checkbox"] { align-self: flex-start; width: 18px; height: 18px; }
+
+.user-box { display: flex; align-items: center; gap: 10px; }
+.user-box form { display: inline; }
+.greeting { color: #fff; font-weight: 600; }
+.header-btn {
+    display: inline-block;
+    background: transparent;
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, .6);
+    border-radius: 8px;
+    padding: 6px 14px;
+    font: inherit;
+    font-size: .95rem;
+    cursor: pointer;
+    transition: background .2s, color .2s;
+}
+.header-btn:hover { background: rgba(255, 255, 255, .15); color: #fff; text-decoration: none; }
+.header-btn-light { background: #fff; color: var(--accent-dark); border-color: #fff; }
+.header-btn-light:hover { background: var(--accent-light); color: var(--accent-dark); }
+
+.auth-box { max-width: 460px; margin: 0 auto; }
+.auth-box .btn { width: 100%; align-self: stretch; text-align: center; }
+.auth-switch { text-align: center; color: var(--muted); }
+
+.account-card { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; margin-bottom: 8px; }
+.account-card:hover { transform: none; }
+.account-card .btn { cursor: pointer; font: inherit; font-weight: 600; }
+@media (max-width: 760px) { .user-box { width: 100%; flex-wrap: wrap; } }

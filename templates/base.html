@@ -24,6 +24,18 @@
             <a href="{% url 'sections:about' %}" class="{% if active == 'about' %}active{% endif %}">About</a>
             <a href="{% url 'sections:contacts' %}" class="{% if active == 'contacts' %}active{% endif %}">Contacts</a>
         </nav>
+        <div class="user-box">
+            {% if current_username %}
+                <span class="greeting">Добрий день, {{ current_username }}!</span>
+                <form method="post" action="{% url 'accounts:logout' %}">
+                    {% csrf_token %}
+                    <button class="header-btn" type="submit">Log out</button>
+                </form>
+            {% else %}
+                <a class="header-btn" href="{% url 'accounts:login' %}">Log in</a>
+                <a class="header-btn header-btn-light" href="{% url 'accounts:register' %}">Sign up</a>
+            {% endif %}
+        </div>
     </div>
 </header>
 
